@@ -7,18 +7,68 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct WelcomePage: View {
+    @State private var animate = false
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        
+            NavigationStack {
+                ZStack {
+                    Color.gray.opacity(0.3)
+                        .ignoresSafeArea()
+                    VStack {
+                        Image("logo1")
+                            .resizable()
+                            .scaledToFit()
+                            .scaleEffect(animate ? 1 : 0.8)
+                            .opacity(animate ? 1 : 0)
+                            .animation(.easeOut(duration: 1.5), value: animate)
+
+                        Text("Your Ride, Your Price, Your Way")
+                            .italic()
+                                .font(.headline)
+                                .multilineTextAlignment(.center)
+                                .padding()
+                                .opacity(animate ? 1 : 0)
+                                .offset(y: animate ? 0 : 20)   // slide up effect
+                                .animation(.easeOut(duration: 1.5).delay(0.5), value: animate)
+                        
+                        
+                    }
+                
+                    
+             
+                            NavigationLink(destination: SignUpPage()) {
+                                
+                                
+                                
+                                VStack{
+                                    Spacer()
+                                    Text("Get Started")
+                                        .padding()
+                                        .background(Color.yellow)
+                                        .foregroundColor(.white)
+                                        .cornerRadius(10)
+                                        .font(.headline)
+                                }
+
+                            }
+                    
+                            .onAppear {
+                                animate = true
+                            }
+            }
+                
     }
-}
+        }
+       
+        }
+       
+    
+
 
 #Preview {
-    ContentView()
+   
+        WelcomePage()
+    
+
 }

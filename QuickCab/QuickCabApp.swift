@@ -11,7 +11,7 @@ import SwiftUI
 struct QuickCabApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+           WelcomePage()
         }
     }
 }
